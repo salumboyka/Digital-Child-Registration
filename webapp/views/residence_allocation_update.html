@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Residence Allocation</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Update Residence Allocation</h2>
+    <form method="post" action="/residence-allocation/update">
+        <input type="hidden" name="allocationId" value="${allocation.allocationId}">
+        <label>Child Name:</label>
+        <input type="text" name="childName" value="${allocation.childName}" required>
+        <label>Residence Name:</label>
+        <input type="text" name="residenceName" value="${allocation.residenceName}" required>
+        <label>Room Number:</label>
+        <input type="text" name="roomNumber" value="${allocation.roomNumber}" required>
+        <label>Bed Number:</label>
+        <input type="text" name="bedNumber" value="${allocation.bedNumber}" required>
+        <button type="submit">Update Allocation</button>
+    </form>
+</div>
+</body>
+</html>

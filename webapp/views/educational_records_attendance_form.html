@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Educational Records & Attendance</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Educational Records & Attendance</h2>
+    <form method="post" action="/educational-records-attendance">
+        <label>Child Name:</label>
+        <input type="text" name="childName" required>
+        <label>School Name:</label>
+        <input type="text" name="schoolName" required>
+        <label>Grade Level:</label>
+        <input type="text" name="gradeLevel">
+        <label>Attendance Record:</label>
+        <input type="text" name="attendanceRecord">
+        <label>Academic Performance:</label>
+        <input type="text" name="academicPerformance">
+        <button type="submit">Save Record</button>
+    </form>
+</div>
+</body>
+</html>

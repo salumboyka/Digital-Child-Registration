@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Management & Contribution Tracking</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Donor Management & Contribution Tracking</h2>
+    <form method="post" action="/donor-contribution-tracking">
+        <label>Donor Name:</label>
+        <input type="text" name="donorName" required>
+        <label>Donor Type:</label>
+        <select name="donorType">
+            <option value="Individual">Individual</option>
+            <option value="Organization">Organization</option>
+        </select>
+        <label>Contribution Type:</label>
+        <input type="text" name="contributionType">
+        <label>Amount/Description:</label>
+        <input type="text" name="amountOrDescription">
+        <label>Date:</label>
+        <input type="date" name="contributionDate">
+        <label>Purpose:</label>
+        <input type="text" name="purpose">
+        <button type="submit">Add Contribution</button>
+    </form>
+</div>
+</body>
+</html>

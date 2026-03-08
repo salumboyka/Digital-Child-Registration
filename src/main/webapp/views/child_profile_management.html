@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Child Profile Management</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <h2>Child Profile Management</h2>
+    <form method="post" action="/child-profile">
+        <label>Child Name:</label>
+        <input type="text" name="childName" required><br>
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required><br>
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select><br>
+        <label>Health Info:</label>
+        <input type="text" name="healthInfo"><br>
+        <label>Educational Info:</label>
+        <input type="text" name="educationalInfo"><br>
+        <label>Guardian Name:</label>
+        <input type="text" name="guardianName"><br>
+        <label>Staff Name:</label>
+        <input type="text" name="staffName"><br>
+        <button type="submit">Update Profile</button>
+    </form>
+</body>
+</html>

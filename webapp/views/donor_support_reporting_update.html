@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Donor Support & Reporting</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Update Donor Support & Reporting</h2>
+    <form method="post" action="/donor-support-reporting/update">
+        <input type="hidden" name="supportId" value="${support.supportId}">
+        <label>Donor Name:</label>
+        <input type="text" name="donorName" value="${support.donorName}" required>
+        <label>Supported Facility/Program:</label>
+        <input type="text" name="supportedFacility" value="${support.supportedFacility}">
+        <label>Contribution Type:</label>
+        <input type="text" name="contributionType" value="${support.contributionType}">
+        <label>Amount/Description:</label>
+        <input type="text" name="amountOrDescription" value="${support.amountOrDescription}">
+        <label>Date:</label>
+        <input type="date" name="contributionDate" value="${support.contributionDate}">
+        <button type="submit">Update Support</button>
+    </form>
+</div>
+</body>
+</html>

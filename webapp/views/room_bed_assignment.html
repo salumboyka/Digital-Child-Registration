@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Room & Bed Assignment</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Room & Bed Assignment</h2>
+    <form method="post" action="/room-bed-assignment">
+        <label>Child Name:</label>
+        <input type="text" name="childName" required>
+        <label>Room Number:</label>
+        <input type="text" name="roomNumber" required>
+        <label>Bed Number:</label>
+        <input type="text" name="bedNumber" required>
+        <button type="submit">Assign</button>
+    </form>
+    <hr>
+    <h3>Room & Bed Assignments</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Child Name</th>
+                <th>Room Number</th>
+                <th>Bed Number</th>
+                <th>Assignment Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <c:forEach var="assignment" items="${roomBedAssignments}">
+                <tr>
+                    <td>${assignment.childName}</td>
+                    <td>${assignment.roomNumber}</td>
+                    <td>${assignment.bedNumber}</td>
+                    <td>${assignment.assignmentDate}</td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Child Profile</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Update Child Profile</h2>
+    <form method="post" action="/child-profile-management/update">
+        <input type="hidden" name="profileId" value="${profile.profileId}">
+        <label>Child Name:</label>
+        <input type="text" name="childName" value="${profile.childName}" required>
+        <label>Date of Birth:</label>
+        <input type="date" name="dateOfBirth" value="${profile.dateOfBirth}" required>
+        <label>Gender:</label>
+        <select name="gender">
+            <option value="Male" ${profile.gender == 'Male' ? 'selected' : ''}>Male</option>
+            <option value="Female" ${profile.gender == 'Female' ? 'selected' : ''}>Female</option>
+        </select>
+        <label>Status:</label>
+        <select name="status">
+            <option value="Active" ${profile.status == 'Active' ? 'selected' : ''}>Active</option>
+            <option value="Transferred" ${profile.status == 'Transferred' ? 'selected' : ''}>Transferred</option>
+            <option value="Exited" ${profile.status == 'Exited' ? 'selected' : ''}>Exited</option>
+        </select>
+        <button type="submit">Update Profile</button>
+    </form>
+</div>
+</body>
+</html>

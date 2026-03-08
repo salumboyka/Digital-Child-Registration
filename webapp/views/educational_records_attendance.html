@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Educational Records & Attendance</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Educational Records & Attendance</h2>
+    <form method="post" action="/educational-records-attendance">
+        <label>Child Name:</label>
+        <input type="text" name="childName" required>
+        <label>School Name:</label>
+        <input type="text" name="schoolName" required>
+        <label>Grade Level:</label>
+        <input type="text" name="gradeLevel">
+        <label>Attendance Record:</label>
+        <input type="text" name="attendanceRecord">
+        <label>Academic Performance:</label>
+        <input type="text" name="academicPerformance">
+        <button type="submit">Save</button>
+    </form>
+    <hr>
+    <h3>Educational Records</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Child Name</th>
+                <th>School Name</th>
+                <th>Grade Level</th>
+                <th>Attendance</th>
+                <th>Performance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <c:forEach var="eduRec" items="${educationalRecords}">
+                <tr>
+                    <td>${eduRec.childName}</td>
+                    <td>${eduRec.schoolName}</td>
+                    <td>${eduRec.gradeLevel}</td>
+                    <td>${eduRec.attendanceRecord}</td>
+                    <td>${eduRec.academicPerformance}</td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

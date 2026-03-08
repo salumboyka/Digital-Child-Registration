@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Room & Bed Assignment</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Update Room & Bed Assignment</h2>
+    <form method="post" action="/room-bed-assignment/update">
+        <input type="hidden" name="assignmentId" value="${assignment.assignmentId}">
+        <label>Child Name:</label>
+        <input type="text" name="childName" value="${assignment.childName}" required>
+        <label>Room Number:</label>
+        <input type="text" name="roomNumber" value="${assignment.roomNumber}" required>
+        <label>Bed Number:</label>
+        <input type="text" name="bedNumber" value="${assignment.bedNumber}" required>
+        <button type="submit">Update Assignment</button>
+    </form>
+</div>
+</body>
+</html>

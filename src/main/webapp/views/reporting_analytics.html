@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporting & Analytics</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <h2>Reporting & Analytics</h2>
+    <form method="get" action="/reporting-analytics">
+        <label>Report Type:</label>
+        <select name="reportType">
+            <option value="children">Children Statistics</option>
+            <option value="donations">Donations</option>
+            <option value="residence">Residence Allocation</option>
+        </select><br>
+        <button type="submit">Generate Report</button>
+    </form>
+    <hr>
+    <h3>Statistics Visualization</h3>
+    <div id="stats">
+        <!-- Dynamic statistics and charts will be rendered here -->
+    </div>
+</body>
+</html>

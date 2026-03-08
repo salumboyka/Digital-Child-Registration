@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donor Support & Reporting</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <h2>Donor Support & Reporting</h2>
+    <form method="post" action="/donor-support-reporting">
+        <label>Donor Name:</label>
+        <input type="text" name="donorName" required><br>
+        <label>Supported Facility:</label>
+        <input type="text" name="supportedFacility" required><br>
+        <label>Contribution Type:</label>
+        <input type="text" name="contributionType" required><br>
+        <label>Amount/Description:</label>
+        <input type="text" name="amountOrDescription" required><br>
+        <label>Contribution Date:</label>
+        <input type="date" name="contributionDate" required><br>
+        <button type="submit">Add Support</button>
+    </form>
+    <hr>
+    <h3>Donor Support Records</h3>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Donor Name</th>
+            <th>Supported Facility</th>
+            <th>Contribution Type</th>
+            <th>Amount/Description</th>
+            <th>Contribution Date</th>
+        </tr>
+        <%-- JSP code to display donorSupports list --%>
+        <c:forEach var="support" items="${donorSupports}">
+            <tr>
+                <td>${support.id}</td>
+                <td>${support.donorName}</td>
+                <td>${support.supportedFacility}</td>
+                <td>${support.contributionType}</td>
+                <td>${support.amountOrDescription}</td>
+                <td>${support.contributionDate}</td>
+            </tr>
+        </c:forEach>
+    </table>
+</body>
+</html>

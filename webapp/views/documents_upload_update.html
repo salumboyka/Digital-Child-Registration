@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Documents Upload</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Update Documents Upload</h2>
+    <form method="post" action="/documents-upload/update" enctype="multipart/form-data">
+        <input type="hidden" name="docId" value="${doc.docId}">
+        <label>Child Name:</label>
+        <input type="text" name="childName" value="${doc.childName}" required>
+        <label>Document Type:</label>
+        <input type="text" name="docType" value="${doc.docType}" required>
+        <label>Upload Document:</label>
+        <input type="file" name="document">
+        <button type="submit">Update Document</button>
+    </form>
+</div>
+</body>
+</html>

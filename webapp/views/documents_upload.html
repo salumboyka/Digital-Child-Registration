@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electronic Forms & Documents Upload</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Electronic Forms & Documents Upload</h2>
+    <form method="post" action="/documents-upload" enctype="multipart/form-data">
+        <label>Child Name:</label>
+        <input type="text" name="childName" required>
+        <label>Document Type:</label>
+        <input type="text" name="docType" required>
+        <label>Upload Document:</label>
+        <input type="file" name="document" required>
+        <button type="submit">Upload</button>
+    </form>
+    <hr>
+    <h3>Uploaded Documents</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Child Name</th>
+                <th>Document Type</th>
+                <th>File Name</th>
+                <th>Upload Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <c:forEach var="doc" items="${documents}">
+                <tr>
+                    <td>${doc.childName}</td>
+                    <td>${doc.docType}</td>
+                    <td>${doc.fileName}</td>
+                    <td>${doc.uploadDate}</td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

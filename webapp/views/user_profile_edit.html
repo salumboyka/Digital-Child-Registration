@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User Profile</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Edit User Profile</h2>
+    <form method="post" action="/user-profile/edit">
+        <input type="hidden" name="userId" value="${user.userId}">
+        <label>Username:</label>
+        <input type="text" name="username" value="${user.username}" required>
+        <label>Full Name:</label>
+        <input type="text" name="fullName" value="${user.fullName}" required>
+        <label>Email:</label>
+        <input type="email" name="email" value="${user.email}" required>
+        <label>Role:</label>
+        <input type="text" name="role" value="${user.role}" required>
+        <label>Phone:</label>
+        <input type="text" name="phone" value="${user.phone}">
+        <label>Address:</label>
+        <input type="text" name="address" value="${user.address}">
+        <button type="submit">Save Changes</button>
+    </form>
+</div>
+</body>
+</html>

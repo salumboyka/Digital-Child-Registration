@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Child Profile</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Child Profiles</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Date of Birth</th>
+                <th>Gender</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%-- Display child data dynamically --%>
+            <c:forEach var="child" items="${children}">
+                <tr>
+                    <td>${child.childId}</td>
+                    <td>${child.firstName} ${child.lastName}</td>
+                    <td>${child.dateOfBirth}</td>
+                    <td>${child.gender}</td>
+                    <td>${child.currentStatus}</td>
+                    <td>
+                        <a href="/child-profile/view?id=${child.childId}">View</a> |
+                        <a href="/child-profile/edit?id=${child.childId}">Edit</a> |
+                        <a href="/child-profile/delete?id=${child.childId}">Delete</a>
+                    </td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

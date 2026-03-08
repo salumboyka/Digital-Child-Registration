@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Integration</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="container">
+    <h2>School Integration</h2>
+    <form method="post" action="/school-integration">
+        <label>Child:</label>
+        <select name="childId">
+            <c:forEach var="child" items="${children}">
+    <form method="post" action="/school-integration">
+            </c:forEach>
+        </select>
+        <label>School:</label>
+        <select name="schoolId">
+            <c:forEach var="school" items="${schools}">
+                <option value="${school.schoolId}">${school.schoolName}</option>
+            </c:forEach>
+        </select>
+        <label>Grade Level:</label>
+        <input type="text" name="gradeLevel">
+        <label>Attendance Record:</label>
+        <input type="text" name="attendanceRecord">
+        <label>Academic Performance:</label>
+        <input type="text" name="academicPerformance">
+        <button type="submit">Save</button>
+    </form>
+</div>
+</body>
+</html>

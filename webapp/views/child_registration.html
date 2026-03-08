@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Child Registration</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Register Child</h2>
+    <form method="post" action="/child-registration">
+        <label>First Name:</label>
+        <input type="text" name="firstName" required>
+        <label>Last Name:</label>
+        <input type="text" name="lastName">
+        <label>Date of Birth:</label>
+        <input type="date" name="dateOfBirth" required>
+        <label>Gender:</label>
+        <select name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <label>Admission Date:</label>
+        <input type="date" name="admissionDate" required>
+        <label>Health Status:</label>
+        <input type="text" name="healthStatus">
+        <button type="submit">Register</button>
+    </form>
+    <hr>
+    <h3>Registered Children</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Date of Birth</th>
+                <th>Gender</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <c:forEach var="child" items="${children}">
+                <tr>
+                    <td>${child.childId}</td>
+                    <td>${child.firstName} ${child.lastName}</td>
+                    <td>${child.dateOfBirth}</td>
+                    <td>${child.gender}</td>
+                    <td>${child.currentStatus}</td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

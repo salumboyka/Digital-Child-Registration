@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Educational Records & Attendance</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Update Educational Records & Attendance</h2>
+    <form method="post" action="/educational-records-attendance/update">
+        <input type="hidden" name="recordId" value="${record.recordId}">
+        <label>Child Name:</label>
+        <input type="text" name="childName" value="${record.childName}" required>
+        <label>School Name:</label>
+        <input type="text" name="schoolName" value="${record.schoolName}" required>
+        <label>Grade Level:</label>
+        <input type="text" name="gradeLevel" value="${record.gradeLevel}">
+        <label>Attendance Record:</label>
+        <input type="text" name="attendanceRecord" value="${record.attendanceRecord}">
+        <label>Academic Performance:</label>
+        <input type="text" name="academicPerformance" value="${record.academicPerformance}">
+        <button type="submit">Update Record</button>
+    </form>
+</div>
+</body>
+</html>

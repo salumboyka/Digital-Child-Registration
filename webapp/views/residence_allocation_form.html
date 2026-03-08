@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Residence Allocation Management</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Residence Allocation Management</h2>
+    <form method="post" action="/residence-allocation">
+        <label>Child Name:</label>
+        <input type="text" name="childName" required>
+        <label>Residence Name:</label>
+        <input type="text" name="residenceName" required>
+        <label>Room Number:</label>
+        <input type="text" name="roomNumber" required>
+        <label>Bed Number:</label>
+        <input type="text" name="bedNumber" required>
+        <button type="submit">Allocate Residence</button>
+    </form>
+</div>
+</body>
+</html>

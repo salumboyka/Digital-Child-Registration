@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Management</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="container">
+    <h2>Donor Management</h2>
+    <form method="post" action="/donor-management">
+        <label>Donor Name:</label>
+        <input type="text" name="donorName" required>
+        <label>Donor Type:</label>
+        <select name="donorType">
+            <option value="Individual">Individual</option>
+            <option value="Organization">Organization</option>
+        </select>
+        <label>Phone:</label>
+        <input type="text" name="phone">
+        <label>Email:</label>
+        <input type="email" name="email">
+        <label>Address:</label>
+        <input type="text" name="address">
+        <button type="submit">Add Donor</button>
+    </form>
+    <hr>
+    <h3>Donors List</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            <c:forEach var="donor" items="${donors}">
+                <tr>
+                    <td>${donor.donorId}</td>
+                    <td>${donor.donorName}</td>
+                    <td>${donor.donorType}</td>
+                    <td>${donor.phone}</td>
+                    <td>${donor.email}</td>
+                    <td>${donor.address}</td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

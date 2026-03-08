@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donor Management & Contribution Tracking</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <h2>Donor Management & Contribution Tracking</h2>
+    <form method="post" action="/donor-contribution">
+        <label>Donor Name:</label>
+        <input type="text" name="donorName" required><br>
+        <label>Contribution Type:</label>
+        <input type="text" name="contributionType" required><br>
+        <label>Amount/Description:</label>
+        <input type="text" name="amountOrDescription" required><br>
+        <label>Contribution Date:</label>
+        <input type="date" name="contributionDate" required><br>
+        <button type="submit">Add Contribution</button>
+    </form>
+</body>
+</html>

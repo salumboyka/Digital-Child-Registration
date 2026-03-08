@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guardian Pre-Registration</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="container">
+    <h2>Guardian Pre-Registration</h2>
+    <form method="post" action="/guardian-pre-registration">
+        <label>Guardian Name:</label>
+        <input type="text" name="guardianName" required>
+        <label>Relationship to Child:</label>
+        <input type="text" name="relationship" required>
+        <label>Phone:</label>
+        <input type="text" name="phone">
+        <label>Email:</label>
+        <input type="email" name="email">
+        <label>Child Name:</label>
+        <input type="text" name="childName" required>
+        <label>Date of Birth:</label>
+        <input type="date" name="dateOfBirth" required>
+        <button type="submit">Pre-Register</button>
+    </form>
+    <hr>
+    <h3>Pre-Registered Children</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Child Name</th>
+                <th>Date of Birth</th>
+                <th>Guardian Name</th>
+                <th>Relationship</th>
+                <th>Phone</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <c:forEach var="preReg" items="${preRegistrations}">
+                <tr>
+                    <td>${preReg.childName}</td>
+                    <td>${preReg.dateOfBirth}</td>
+                    <td>${preReg.guardianName}</td>
+                    <td>${preReg.relationship}</td>
+                    <td>${preReg.phone}</td>
+                    <td>${preReg.email}</td>
+                </tr>
+            </c:forEach>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

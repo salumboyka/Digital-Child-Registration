@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Donor Contribution Tracking</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Update Donor Contribution Tracking</h2>
+    <form method="post" action="/donor-contribution-tracking/update">
+        <input type="hidden" name="contributionId" value="${contribution.contributionId}">
+        <label>Donor Name:</label>
+        <input type="text" name="donorName" value="${contribution.donorName}" required>
+        <label>Donor Type:</label>
+        <select name="donorType">
+            <option value="Individual" ${contribution.donorType == 'Individual' ? 'selected' : ''}>Individual</option>
+            <option value="Organization" ${contribution.donorType == 'Organization' ? 'selected' : ''}>Organization</option>
+        </select>
+        <label>Contribution Type:</label>
+        <input type="text" name="contributionType" value="${contribution.contributionType}">
+        <label>Amount/Description:</label>
+        <input type="text" name="amountOrDescription" value="${contribution.amountOrDescription}">
+        <label>Date:</label>
+        <input type="date" name="contributionDate" value="${contribution.contributionDate}">
+        <label>Purpose:</label>
+        <input type="text" name="purpose" value="${contribution.purpose}">
+        <button type="submit">Update Contribution</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Residential Allocation</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="container">
+    <h2>Residential Allocation</h2>
+    <form method="post" action="/residential-allocation">
+        <label>Child:</label>
+        <select name="childId">
+            <c:forEach var="child" items="${children}">
+                <option value="${child.childId}">${child.firstName} ${child.lastName}</option>
+            </c:forEach>
+        </select>
+        <label>Room:</label>
+        <select name="roomId">
+            <c:forEach var="room" items="${rooms}">
+                <option value="${room.roomId}">${room.roomNumber}</option>
+            </c:forEach>
+        </select>
+        <label>Bed:</label>
+        <select name="bedId">
+            <c:forEach var="bed" items="${beds}">
+                <option value="${bed.bedId}">${bed.bedNumber}</option>
+            </c:forEach>
+        </select>
+        <button type="submit">Assign</button>
+    </form>
+</div>
+</body>
+</html>

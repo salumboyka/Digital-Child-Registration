@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Child Profile Details</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<%@ include file="../partials/menu.jsp" %>
+<div class="sidebar">
+    <%@ include file="../partials/sidebar.jsp" %>
+</div>
+<div class="container">
+    <h2>Child Profile Details</h2>
+    <table>
+        <tr><th>ID</th><td>${child.childId}</td></tr>
+        <tr><th>Name</th><td>${child.firstName} ${child.lastName}</td></tr>
+        <tr><th>Date of Birth</th><td>${child.dateOfBirth}</td></tr>
+        <tr><th>Gender</th><td>${child.gender}</td></tr>
+        <tr><th>Status</th><td>${child.currentStatus}</td></tr>
+        <tr><th>Health Info</th><td>${child.healthStatus}</td></tr>
+        <tr><th>Admission Date</th><td>${child.admissionDate}</td></tr>
+        <tr><th>Guardian Name</th><td>${child.guardianName}</td></tr>
+        <tr><th>Residence</th><td>${child.residenceName}</td></tr>
+        <tr><th>Room</th><td>${child.roomNumber}</td></tr>
+        <tr><th>Bed</th><td>${child.bedNumber}</td></tr>
+        <tr><th>School</th><td>${child.schoolName}</td></tr>
+        <tr><th>Grade</th><td>${child.gradeLevel}</td></tr>
+        <tr><th>Performance</th><td>${child.academicPerformance}</td></tr>
+    </table>
+    <a href="/child-profile/edit?id=${child.childId}">Edit Profile</a>
+</div>
+</body>
+</html>
